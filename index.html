@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Utility App</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Font Awesome for simple icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="nav-item active" data-page="clock">Clock</a>
+            <a href="#" class="nav-item" data-page="calculator">Calculator</a>
+            <a href="#" class="nav-item" data-page="todo">Todo List</a>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Clock Section -->
+        <section id="clock-page" class="app-container">
+            <h1>Digital Clock</h1>
+            <div id="clock-display" class="clock-display">00:00:00</div>
+            <div id="date-display">Monday, Jan 1, 2024</div>
+        </section>
+
+        <!-- Calculator Section -->
+        <section id="calculator-page" class="app-container" style="display: none;">
+            <h1>Simple Calculator</h1>
+            <div class="calculator">
+                <div id="calc-current" class="calc-display">0</div>
+                <div class="calc-buttons">
+                    <button class="clear" onclick="clearCalculator()">C</button>
+                    <button class="operator" onclick="appendOperator('/')">/</button>
+                    <button class="operator" onclick="appendOperator('*')">*</button>
+                    <button onclick="deleteLast()">DEL</button>
+                    
+                    <button onclick="appendNumber('7')">7</button>
+                    <button onclick="appendNumber('8')">8</button>
+                    <button onclick="appendNumber('9')">9</button>
+                    <button class="operator" onclick="appendOperator('-')">-</button>
+                    
+                    <button onclick="appendNumber('4')">4</button>
+                    <button onclick="appendNumber('5')">5</button>
+                    <button onclick="appendNumber('6')">6</button>
+                    <button class="operator" onclick="appendOperator('+')">+</button>
+                    
+                    <button onclick="appendNumber('1')">1</button>
+                    <button onclick="appendNumber('2')">2</button>
+                    <button onclick="appendNumber('3')">3</button>
+                    <button class="equals" onclick="calculate()">=</button>
+                    
+                    <button onclick="appendNumber('0')" style="grid-column: span 2;">0</button>
+                    <button onclick="appendNumber('.')">.</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Todo Section -->
+        <section id="todo-page" class="app-container" style="display: none;">
+            <h1>Todo List</h1>
+            <div class="todo-input-group">
+                <input type="text" id="todo-input" placeholder="Enter a task...">
+                <button id="add-todo" class="btn-primary">Add</button>
+            </div>
+            <ul id="todo-list" class="todo-list"></ul>
+        </section>
+    </main>
+
+    <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+:root {
+    --primary: #f97316;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --text-light: #64748b;
+    --border: #e2e8f0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: rgb(192, 88, 54);
+    color: black;
+    line-height: 1.6;
+}
+
+/* Horizontal Navbar */
+nav {
+    background-color: #000000;
+    border-bottom: 2px solid var(--border);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-container {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.nav-item {
+    text-decoration: none;
+    color: var(--text-light);
+    font-weight: bold;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.nav-item:hover {
+    color: var(--primary);
+    background-color: #fff7ed;
+}
+
+.nav-item.active {
+    color: #fff;
+    background-color: var(--primary);
+}
+
+/* Main Content */
+main {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.app-container {
+    background: var(--card);
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+h1 {
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+}
+
+/* Clock */
+.clock-display {
+    font-size: 3rem;
+    font-weight: bold;
+    margin: 1rem 0;
+}
+
+/* Calculator */
+.calculator {
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+.calc-display {
+    background: #b7ad3e;
+    padding: 1rem;
+    font-size: 1.5rem;
+    text-align: right;
+    border-radius: 5px;
+    margin-bottom: 1rem;
+    min-height: 3rem;
+    border: 1px solid var(--border);
+}
+
+.calc-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+}
+
+button {
+    padding: 1rem;
+    font-size: 1rem;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: #fff;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #eaea17;
+}
+
+.operator { background: #fee2e2; }
+.equals { background: #dcfce7; }
+.clear { background: #fef9c3; }
+
+/* Todo */
+.todo-input-group {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+input[type="text"] {
+    flex: 1;
+    padding: 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+}
+
+.todo-list {
+    list-style: none;
+    text-align: left;
+}
+
+.todo-item {
+    display: flex;
+    align-items: center;
+    padding: 0.8rem;
+    border-bottom: 1px solid var(--border);
+    gap: 0.5rem;
+}
+
+.todo-item span { flex: 1; }
+.delete-todo { cursor: pointer; color: #ef4444; }
+.completed { text-decoration: line-through; color: var(--text-light); }
